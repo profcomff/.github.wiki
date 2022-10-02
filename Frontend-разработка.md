@@ -23,14 +23,26 @@
 4. Перезагрузить страницу
 
 ## Локальная разработка
+
 ### Существующий сервис
-Для примера используем [микрофронтенд навигации](https://github.com/profcomff/ui-element-navbar). Это элемент нижнего меню приложения, которое видно на экране (почти) всегда. Он является отдельным микрофронтендом.
-1. Склонируйте себе репозиторий с сервисом. Введите в консоли `git clone https://github.com/profcomff/ui-element-navbar`
+Для примера используем [микрофронтенд навигации](https://github.com/profcomff/navbar-element). Это элемент нижнего меню приложения, которое видно на экране (почти) всегда. Он является отдельным микрофронтендом.
+
+1. Склонируйте себе репозиторий с сервисом. Введите в консоли `git clone https://github.com/profcomff/navbar-element`
 2. В консоли перейдите в папку приложения `cd ui-element-navbar`
 3. Запустите приложение локально для разработки командой `npm run serve`, скопируйте локальный адрес (обычно `http://localhost:8080`)
 4. Перейдите на https://app.test.profcomff.com/ и включите devtools
 5. В появившемся меню разработчика нажмите на строку с разрабатываемым модулем `@profcomff/navbar-element`
 6. Вставьте адрес и добавьте в конце `/js/app.js` (получится `http://localhost:8080/js/app.js`), нажмите Apply
 7. Обновите страницу
-Теперь можно редактировать локально файлы в репозитории, обновлять страницу https://app.test.profcomff.com/ и видеть изменения прямо в приложении.
 
+С большой вероятностью после обновления страницы в браузерах на основе Chromium (Google Chrome, Yandex Browser, др.) возникнет ошибка. В консоли она будет отображаться как `Access to script at 'http://localhost:8080/js/app.js' from origin 'http://app.test.profcomff.com' has been blocked by CORS policy: The request client is not a secure context and the resource is in more-private address space 'local'.` Для решения проблемы сделайте следующий действия:
+1. Проверьте, что в склонированном репозитории есть файл `vue.config.js` и в нем есть строки для настройки заголовков сервера разработки. Обычно это выглядит так:
+    ```js
+    module.exports = defineConfig({
+      // ...
+      devServer: { headers: { 'Access-Control-Allow-Origin': '*' } }
+    })
+    ```
+2. В адресную строку браузера введите `chrome://flags/#block-insecure-private-network-requests` и переключите флаг `default` на `disabled`. Это разрешит запросы из интернета на порты вашего локального компьютера.
+
+Теперь можно редактировать локально файлы в репозитории, обновлять страницу https://app.test.profcomff.com/ и видеть изменения прямо в приложении.
