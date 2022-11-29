@@ -94,7 +94,7 @@ __Каждый__ роутер складывается в __отдельный__
 Чтобы новый сервис появился в тесте и проде нужно сделать несколько важных вещей:
 
 1. Подготовить БД (это надо повторить и в тестовой БД, и в продовой)
-    1. Создать новых пользователей в тестовой и продовой базах данных: `create user srvc_test_marketing_api password '...';`
+    1. Создать новых пользователей в тестовой и продовой базах данных: `CREATE USER srvc_test_marketing_api IN GROUP group_service_test PASSWORD '...';`
     2. Создать новые схемы для хранения таблиц: `create schema api_marketing authorization srvc_test_marketing_api;`
     3. Назначить для пользователя схему по умолчанию: `alter user srvc_test_marketing_api set search_path to api_marketing;`
 2. Настройка репозитория
