@@ -1,3 +1,53 @@
-> **Кто владеет данными – тот владеет миром.**
-> *Конфуций 2022 год до н.э.*
+> **«Кто владеет информацией, тот владеет миром.»**
+> *Натан Майер Ротшильд, 18 июня 1815 года*
 
+## Инструменты
+Хранилища данных состоят из двух важных элементов: базы данных и ETL инструмента. База данных, как логично предположить, хранит в себе объемы данных, а ETL инструмент (от англ. Extract, Transform, Load) – это способ управления потоками этих данных. В качестве системы управления базой данных (СУБД) мы используем Postgres, в качестве ETL инструмента – Airflow. Оба инструмента зарекомендовали себя как отличные решения интерпрайз уровня и более чем подходят для студенческих проектов по пропускной способности.
+
+*Для доступа к инструментам в продакшине обратитесь в [чат ИТ клуба физфака](https://t.me/+eIMtCymYDepmN2Ey)*
+
+## Среда разработки
+Чтобы разрабатывать и тестировать таски лучше всего развернуть окружение у себя на компьютере. Самый простой способ развертывания среды – это получить доступ к аккаунту в дев среде базы данных и установить airflow на свой компьютер как библиотеку Python.
+
+
+### Установка в python virtual environment
+
+Вообще это дополненный пересказ официальной инструкции https://airflow.apache.org/docs/apache-airflow/stable/start.html
+
+**Этот способ не работает в Winfows =(**
+
+0. Получите доступ к разработческой базе данных. Запросить доступ можно в [чате ИТ клуба физфака](https://t.me/+eIMtCymYDepmN2Ey).
+1. Установите Python 3.10. https://www.python.org/downloads/release/python-3109/
+2. Создайте папку в удобном расположении. Например папку `physdatawork` на рабочем столе.
+3. Откройте терминал и перейдите в эту папку. Обычно это делается командой `cd ~/Desktop/physdatawork`.
+4. Создайте новое виртуальное окружение Python. Обычно хотя бы одна из этих команд работает:
+   - `python3.10 venv venv`
+   - `python3 venv venv`
+   - `python venv venv`
+5. Активируйте виртуальное окружение.
+   - На mac/linux: `source ./venv/bin/activate`
+   - На windows: `./venv/Scripts/activate`
+6. Установите библиотеки, которые необходимы: `pip install requests pandas beautifulsoup4 gunicorn cryptography celery flower psycopg2_binary apache-airflow apache-airflow-providers-common-sql apache-airflow-providers-postgres`. Подробнее про список
+    - `apache-airflow` – ETL менеджер. К нему несколько плагинов для работы с SQL и с Postgres
+    - `psycopg2` – работа с базой данных
+    - `requests` – работа с HTTP запросами
+    - `beautifulsoup4` – работа с HTML, используется для парсинга
+    - `pandas` – работа с табличными данными
+    - `celery` и `flower` – что-то для исполнения тасков по расписанию
+    - `cryptography` – шифрование очев
+    - `gunicorn` – веб сервер, чтобы airflow запустить
+7. Теперь можно запустить Airflow командой `AIRFLOW_HOME=~/Desktop/physdatawork/airflow airflow standalone`. Вы восхотительны, откройте в браузере ссылку [localhost:8080](http://localhost:8080). Там будет много стандартных ДАГов.
+8. В папке `~/Desktop/physdatawork/airflow` создайте папку `dags`. Перейдите туда с помощью консоли и склонируйте [репозиторий с существующими ДАГами](https://github.com/profcomff/dwh-pipelines) (от англ. DAG, directed acyclic graph). `git clone https://github.com/profcomff/dwh-pipelines.git`. Через какое-то время в браузере появятся новые даги.
+9. Еще нужно сделать подключение к БД, чтобы тестировать работу. Перейдите в вкладку Admin -> Connections, создайте новое подключение по данным, полученным в пункте 1.
+
+### Запуск в python virtual environment
+Чтобы повторно запустить нужно проделать следующие шаги:
+1. Открыть консоль и перейти в папку с проектом. `cd ~/Desktop/physdatawork`.
+2. Активировать виртуальное окружение.
+   - На mac/linux: `source ./venv/bin/activate`
+   - На windows: `./venv/Scripts/activate`
+3. Запустить Airflow `AIRFLOW_HOME=~/Desktop/physdatawork/airflow airflow standalone`
+4. Вы восхотительны, откройте в браузере ссылку [localhost:8080](http://localhost:8080)
+
+## Литература
+[1] DMBoK – DAMA Data Management Body of Knowledge (600+ страниц структурированной информации по управлению данными)
