@@ -36,8 +36,8 @@
     - `celery` и `flower` – что-то для исполнения тасков по расписанию
     - `cryptography` – шифрование очев
     - `gunicorn` – веб сервер, чтобы airflow запустить
-7. Теперь можно запустить Airflow командой `AIRFLOW_HOME=~/Desktop/physdatawork/airflow airflow standalone`. Вы восхотительны, откройте в браузере ссылку [localhost:8080](http://localhost:8080). Там будет много стандартных ДАГов.
-8. В папке `~/Desktop/physdatawork/airflow` создайте папку `dags`. Перейдите туда с помощью консоли и склонируйте [репозиторий с существующими ДАГами](https://github.com/profcomff/dwh-pipelines) (от англ. DAG, directed acyclic graph). `git clone https://github.com/profcomff/dwh-pipelines.git`. Через какое-то время в браузере появятся новые даги.
+7. Теперь можно запустить Airflow командой `AIRFLOW_HOME=~/Desktop/physdatawork/airflow airflow standalone`. Вы восхотительны, откройте в браузере ссылку [localhost:8080](http://localhost:8080). Данные для входа в консоли. После входа увидите много стандартных ДАГов.
+8. В папке `~/Desktop/physdatawork/airflow` создайте папку `dags` (а если она есть, удалите ее и создайте заново, чтоб удалить весь дефолтный трэш). Перейдите туда с помощью консоли и склонируйте [репозиторий с существующими ДАГами](https://github.com/profcomff/dwh-pipelines) (от англ. DAG, directed acyclic graph). `git clone https://github.com/profcomff/dwh-pipelines.git`. Через какое-то время в браузере появятся новые даги.
 9. Еще нужно сделать подключение к БД, чтобы тестировать работу. Перейдите в вкладку Admin -> Connections, создайте новое подключение по данным, полученным в пункте 1.
 
 ### Запуск в python virtual environment
@@ -48,6 +48,17 @@
    - На windows: `./venv/Scripts/activate`
 3. Запустить Airflow `AIRFLOW_HOME=~/Desktop/physdatawork/airflow airflow standalone`
 4. Вы восхотительны, откройте в браузере ссылку [localhost:8080](http://localhost:8080)
+
+## Основы
+### Пользовательский интерфейс
+- На первой вкладке видно графы для работы с данными. Там будут и ваши, и не ваши. Слева есть выключатель, чтоб они не запускались без вашего ведома
+    <img width="1008" alt="image" src="https://user-images.githubusercontent.com/5656720/216795281-0902b63b-7ece-4c9e-8e0e-e2448ff96936.png">
+- На второй вкладке карта данных. Видно процессы и в какие таблицы в БД они пишут данные. [Вот пример, как добавить процессу инпуты и аутпуты](https://github.com/profcomff/dwh-pipelines/blob/20d6b89c3cc0a7b1b968fe6e9b231d34779f537f/timetable/parse.py#L15).
+    <img width="1214" alt="image" src="https://user-images.githubusercontent.com/5656720/216795358-a3294890-59db-4567-ba72-72057b6021fe.png">
+- Admin -> Variables. Переменные и пароли, чтоб не писать их в коде. [Пример использования](https://github.com/profcomff/dwh-pipelines/blob/20d6b89c3cc0a7b1b968fe6e9b231d34779f537f/timetable/fetch.py#L185).
+    <img width="1214" alt="image" src="https://user-images.githubusercontent.com/5656720/216795367-3648fafd-d00e-4a44-a784-41f831447a4f.png">
+- Admin -> Connections. Чтобы создавать подключения к источникам данных. Идейно почти то же самое, что и переменные. Например к БД. [Пример](https://github.com/profcomff/dwh-pipelines/blob/20d6b89c3cc0a7b1b968fe6e9b231d34779f537f/timetable/fetch.py#L138).
+- Docs. Это место, куда идти, если что-то непонятно. Ну и если не помогло, то в чат клуба.
 
 ## Литература
 [1] DMBoK – DAMA Data Management Body of Knowledge (600+ страниц структурированной информации по управлению данными)
