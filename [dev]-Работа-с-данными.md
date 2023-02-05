@@ -14,7 +14,7 @@
 
 Вообще это дополненный пересказ официальной инструкции https://airflow.apache.org/docs/apache-airflow/stable/start.html
 
-<--- **Этот способ не работает в Winfows =(** --->
+<!-- **Этот способ не работает в Winfows =(** -->
 
 0. Получите доступ к разработческой базе данных. Запросить доступ можно в [чате ИТ клуба физфака](https://t.me/+eIMtCymYDepmN2Ey).
 1. Установите Python 3.10. https://www.python.org/downloads/release/python-3109/
