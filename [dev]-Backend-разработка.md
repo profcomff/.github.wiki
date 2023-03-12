@@ -1,3 +1,6 @@
+> **Note**
+> Документации по всем API можно посмотреть тут: https://api.profcomff.com/
+
 ## Разработка
 В нашей команде разработка ведется с использованием python 3.10. Используемые библиотеки: Pydantic, FastAPI, asyncio, SQLAlchemy, alembic, docker, black, pytest. 
 
