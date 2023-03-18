@@ -9,6 +9,7 @@ Wiki – наша общая база знаний. Хранится она во
 - Backend – https://github.com/profcomff/.github/wiki/%5Bdev%5D-Backend-разработка
 - Frontend – https://github.com/profcomff/.github/wiki/%5Bdev%5D-Frontend-разработка
 - Работа с данными – https://github.com/profcomff/.github/wiki/%5Bdev%5D-Работа-с-данными
+- Разработка чат ботов – https://github.com/profcomff/.github/wiki/%5Bdev%5D-Разработка-чат-ботов
 
 Обычно, эти страницы менять не надо. Нужно убедиться, что ваш стек технологий соответствует описанному в документации.
 
