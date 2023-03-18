@@ -6,8 +6,8 @@ Wiki – наша общая база знаний. Хранится она во
 Тут хранятся общие для многих проектов вещи. Например, описания технологий и причины их использования. Также тут должна храниться вся информация, которую нужно редко, но быстро находить; которая не помещается в закреп телеги.
 
 Есть 3 важных направления разработки, которые мы стараемся развивать одноптипно. Документация про эти направления расположена на следующих страницах:
-- Backend – https://github.com/profcomff/.github/wiki/%5Bdev%5D-Backend-разработка
-- Frontend – https://github.com/profcomff/.github/wiki/%5Bdev%5D-Frontend-разработка
+- Backend разработка – https://github.com/profcomff/.github/wiki/%5Bdev%5D-Backend-разработка
+- Frontend разработка – https://github.com/profcomff/.github/wiki/%5Bdev%5D-Frontend-разработка
 - Работа с данными – https://github.com/profcomff/.github/wiki/%5Bdev%5D-Работа-с-данными
 - Разработка чат ботов – https://github.com/profcomff/.github/wiki/%5Bdev%5D-Разработка-чат-ботов
 
