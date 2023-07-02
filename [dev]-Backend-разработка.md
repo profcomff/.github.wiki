@@ -117,9 +117,9 @@ __Каждый__ роутер складывается в __отдельный__
 
 ## Проверяем корректность миграций
 1. Просим админов БД скинуть нужный дамп (получить его можно только если есть соответствующие доступы)
-Команда для дампа: pg_dump -U {role} -h {host} -p {port} -d {db_name} -n {schema_name} > /tmp/{name}.dump
-2. Кидаем его в БД
-psql -U {role} -h localhost -p 5432 -d {db_name} < /tmp/{name}.dump
+Команда для дампа: `pg_dump -U {role} -h {host} -p {port} -d {db_name} -n {schema_name} > /tmp/{name}.dump`
+2. Кидаем его в БД:
+`psql -U {role} -h localhost -p 5432 -d {db_name} < /tmp/{name}.dump`
 3. Применяем миграции на локальной БД.
 
 ## Полезные ссылки и источники информации
