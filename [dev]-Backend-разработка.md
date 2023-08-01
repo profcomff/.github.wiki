@@ -2,15 +2,26 @@
 > Документации по всем API можно посмотреть тут: https://api.profcomff.com/
 
 ## Разработка
-В нашей команде разработка ведется с использованием python 3.10. Используемые библиотеки: Pydantic, FastAPI, asyncio, SQLAlchemy, alembic, docker, black, pytest. 
+В нашей команде разработка ведется с использованием python 3.11. Используемые библиотеки: Pydantic, FastAPI, asyncio, SQLAlchemy, alembic, docker, black, pytest. 
 
 Все зависимости прописываются в файле requirements.txt без указания версий(для того, чтобы они автоматически скачивали самую новую). Разработческие зависимости можно прописывать в requirements.dev.txt. Там мы точно указываем black(https://pypi.org/project/black/). Если вы склонировали один из наших проектов, то посыле настройки конфигурации запуска и создания venv, стоит запустить pip install -m requirements.txt. После этого все зависимости установятся.
 
 ## Как работаем с конфигом
-Для конфигурации мы используем переменные окружения. Чтобы многократно не заполнять них, мы используем файлы окружения. Для работы с файлами окружения мы используем Pydantic[dotenv]. В файле settings.py создается класс Settings extends BaseSettings, в котором определятся, что должно быть в .env файле. Здесь и везде далее используются type hints. Сам python не строго относится к их соблюдения, только подсказывает вам в IDE, что вы должны передать в качестве аргументов куда-либо, где указаны типы. Однако Pydantic проверяет соответствие указанных типов и полученных данных, что очень удобно и безопасно.
+Для конфигурации мы используем переменные окружения. Чтобы многократно не заполнять них, мы используем файлы окружения. Для работы с файлами окружения мы используем ``Pydantic-settings``. В файле settings.py создается класс Settings extends BaseSettings, в котором определятся, что должно быть в .env файле. Здесь и везде далее используются type hints. Сам python не строго относится к их соблюдения, только подсказывает вам в IDE, что вы должны передать в качестве аргументов куда-либо, где указаны типы. Однако Pydantic проверяет соответствие указанных типов и полученных данных, что очень удобно и безопасно.
 https://fastapi.tiangolo.com/advanced/settings/#pydantic-settings
 
-Локально создается `.env` файл в корне проекта. То есть, он будет виден в рабочем каталоге как `.env`, а не как `../.env` и прочие вариации путей до него. То есть в классе `Settings` прописывается `class Config: env_file = ".env"`
+Локально создается `.env` файл в корне проекта. То есть, он будет виден в рабочем каталоге как `.env`, а не как `../.env` и прочие вариации путей до него. То есть в файле `settings.py` прописывается что то такое:
+```python
+from pydantic import PostgresDsn
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    """Application settings"""
+
+    DB_DSN: PostgresDsn = 'postgresql://postgres@localhost:5432/postgres'
+    model_config = SettingsConfigDict(case_sensitive=True, env_file=".env", extra='ignore')
+```
 
 Пример .env файла, например, из бэкенда расписания: https://github.com/profcomff/timetable-backend/blob/main/.env.example.
 Когда вы первый раз отправляете коммит, проверяйте наличие файла `.gitignore`, `.env` файл не должен попасть в изменения.
@@ -20,15 +31,15 @@ https://fastapi.tiangolo.com/advanced/settings/#pydantic-settings
 Для работы с БД мы используем SQLAlchemy. Это очень мощный инструмент разработки с встроенным ORM, который мы в основном и используем. Смысл ORM - установка соответствий между моделями с БД и объектами в python. Таким образом, вы работаете с экземплярами соответствующих классов, а не с чистыми SQL-запросами, которые зачастую очень громоздкие и неудобные в дальнейшей работе с ними.
 
 Для начала, создаются все модели(классы) в python. Путь к ним обычно выглядит как /models/db.py. Поля таких классов - колонки. При создании таблиц `sqlalchemy.Column` создает нужную колонку, а в дальнейшем при обращении к этому полю, выдает значение для текущей строки в БД. 
-https://docs.sqlalchemy.org/en/14/orm/quickstart.html#declare-models
+https://docs.sqlalchemy.org/en/20/orm/quickstart.html#declare-models
 
 После создания моделей, описываются relationships между ними. Это нужно для простой и быстрой реализации больших и, кажется, ненужных запросов. То есть, `childrens = session.query(Parent).filter(Children.parent_id == parent.id).all()` превращается в `parent.childrens`. Очень упрощает читаемость кода.
-https://docs.sqlalchemy.org/en/14/orm/basic_relationships.html
+https://docs.sqlalchemy.org/en/20/orm/basic_relationships.html
 
 Отношения между моделями бывают разные: one-to-one, many-to-one, many-to-many. Все их реализации достаточно просты, но в любом случае требуют изучения:
-1. https://docs.sqlalchemy.org/en/14/orm/basic_relationships.html#many-to-one
-2. https://docs.sqlalchemy.org/en/14/orm/basic_relationships.html#one-to-one
-3. https://docs.sqlalchemy.org/en/14/orm/basic_relationships.html#many-to-many
+1. https://docs.sqlalchemy.org/en/20/orm/basic_relationships.html#one-to-many
+2. https://docs.sqlalchemy.org/en/20/orm/basic_relationships.html#one-to-one
+3. https://docs.sqlalchemy.org/en/20/orm/basic_relationships.html#many-to-many
 
 В процессе разработки структура БД может меняться, для того, чтобы это все автоматически раскатывалась на сервере, мы используем alembic.  __Любые__ изменения в БД должны сопровождаться генерацией файла миграций. Ваша БД должна содержать только те таблицы, которые нужны в данном проекте. 
 
@@ -91,7 +102,7 @@ __Каждый__ роутер складывается в __отдельный__
 8. Исправить ошибки, если присутствуют на этапе review 
 9. Merge! Вы великолепны.
 
-Если вы создаете новый проект и хотите упростить себе жизнь и не заниматься структурой проекта, можете использовать наш готовый шаблон проекта(_будет тут позже_).
+Если вы создаете новый проект и хотите упростить себе жизнь и не заниматься структурой проекта, можете использовать наш готовый шаблон проекта: https://github.com/profcomff/fastapi-template
 
 ## Выкатываем новый бэкэнд на прод
 Чтобы новый сервис появился в тесте и проде нужно сделать несколько важных вещей:
